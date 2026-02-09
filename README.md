@@ -1,202 +1,45 @@
-🚗 Automotive Repair & Warranty Data Integration & Analysis
-📌 Project Overview
+# Automotive Repair & Warranty Data Analysis
 
-This project transforms raw automotive service and repair records into a clean, unified, and analysis-ready dataset to uncover operational trends, cost drivers, and recurring failure patterns.
+## Overview
+This project focuses on cleaning, integrating, and analyzing automotive service and repair data to understand cost drivers, failure patterns, and maintenance trends. Two separate Excel datasets (work orders and repair details) were transformed into a single, analysis-ready dataset and explored using Python.
 
-Two independent Excel sheets were provided:
+---
 
-Work Order Data → complaints, failure causes, corrections, equipment details
+## What Was Done
 
-Repair Data → parts usage, quantities, labor hours, revenue, and costs
+### Data Cleaning
+- Fixed inconsistent column formats and data types  
+- Handled missing values and duplicate records  
+- Converted Excel dates and currency strings  
+- Translated non-English text for consistency  
 
-The goal was to:
+### Data Integration
+- Identified a reliable **Primary Key** shared across datasets  
+- Merged work order and repair data using a **left join** to retain all service records  
+- Created a unified dataset with service, failure, labor, and cost information  
 
-Clean and standardize messy real-world data
+---
 
-Integrate both datasets reliably
+## Exploratory Data Analysis (EDA)
 
-Perform exploratory analysis to identify trends and root causes
+- Analyzed monthly repair cost trends  
+- Identified components contributing most to total cost  
+- Examined correlation between labor hours and repair cost  
+- Investigated recurring failure–fix patterns to identify root causes  
 
-Generate actionable business insights for stakeholders
+---
 
-⚙️ Tech Stack
+## Key Insights
+- Repair costs show seasonal variation  
+- A small number of components drive most expenses  
+- Labor hours strongly impact total repair cost  
+- Repeated failure–fix combinations suggest systemic issues  
 
-Python
+---
 
-Pandas
+## Tools Used
+Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter / Google Colab
 
-NumPy
+---
 
-Matplotlib
-
-Seaborn
-
-Google Colab / Jupyter Notebook
-
-📂 Repository Structure
-├── Task_2.ipynb        # Data cleaning + integration
-├── Task_3.ipynb        # EDA + visualizations
-├── merged.csv          # Final integrated dataset
-├── README.md
-
-🧹 Task 2 — Data Cleaning & Integration
-Steps Performed
-Data Cleaning
-
-Removed duplicates
-
-Handled missing values
-
-Standardized column names
-
-Converted Excel serial dates → datetime
-
-Cleaned currency strings → numeric floats
-
-Normalized key fields (trim/uppercase)
-
-Translated multilingual text (German → English)
-
-Primary Key Identification
-
-Evaluated:
-
-Order No
-
-Serial Number
-
-Segment Number
-
-Primary Key
-
-Selected: Primary Key
-Because:
-
-present in both sheets
-
-unique per service event
-
-most reliable join field
-
-Integration Strategy
-
-Join Type: Left Join
-
-Work Orders LEFT JOIN Repair Data
-
-Rationale
-
-Keeps all service jobs
-
-Prevents record loss
-
-Adds repair details where available
-
-Join Type	Issue
-Inner	drops unmatched jobs
-Right	loses job context
-Outer	too many nulls
-Left	safest and complete ✓
-Output
-
-A single merged dataset combining:
-
-service info
-
-failure descriptions
-
-parts usage
-
-labor hours
-
-costs & revenue
-
-📊 Task 3 — Exploratory Data Analysis (EDA)
-Trend Analysis (Visualizations)
-1. Monthly Cost Trend (Line Chart)
-
-Identified seasonal cost spikes
-
-Supports budgeting & resource planning
-
-2. Failure Component vs Cost (Bar Chart)
-
-Few components drive most repair costs (Pareto effect)
-
-Highlights preventive maintenance targets
-
-3. Correlation Heatmap
-
-Strong correlation between labor hours and total cost
-
-Labor is primary expense driver
-
-Root Cause Identification
-Failure Frequency
-
-Repeated “Not Mentioned” failures indicate poor logging or common issues
-
-Failure → Fix Mapping
-
-Same failures repeatedly receive same fixes
-
-Suggests systemic or design-related problems
-
-Cost Impact per Failure
-
-Some failures are rare but extremely expensive
-
-Should be prioritized for risk mitigation
-
-💡 Key Insights
-
-Repair costs fluctuate seasonally
-
-Small set of components drive majority of expenses
-
-Labor hours strongly influence total cost
-
-Recurring failure–fix patterns suggest systemic issues
-
-Data standardization significantly improves analysis quality
-
-✅ Business Impact
-
-This project enables:
-
-Data-driven maintenance planning
-
-Cost reduction strategies
-
-Faster root cause detection
-
-Better operational visibility
-
-Improved reliability
-
-▶️ How to Run
-Install dependencies
-pip install pandas numpy matplotlib seaborn
-
-Run notebooks
-jupyter notebook Task_2.ipynb
-jupyter notebook Task_3.ipynb
-
-
-or open directly in Google Colab.
-
-📈 Example Use Cases
-
-Preventive maintenance optimization
-
-Cost forecasting
-
-Warranty analytics
-
-Failure prediction models
-
-Reliability engineering
-
-👤 Author
-
-Automotive service analytics project demonstrating data cleaning, integration, and EDA using Python.
+## Repository Structure
